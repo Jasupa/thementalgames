@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8957324059118975939, guid: c038a726b1a444c4cbdfdac1260bf1ce, type: 3}
+  m_Sprite: {fileID: 8957324059118975939, guid: 700c87a1f43ebfe4eb56e7cd579d72f1, type: 3}
   m_Type: 3
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -434,7 +434,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 116377445}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1334e936ca9fd5041a7ebaca1cc7b903, type: 3}
+  m_Script: {fileID: 11500000, guid: ac276a8aa44c917489dd09efac3eca98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scenario1Database
   nodes: []
@@ -886,12 +886,12 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5015976743632644752, guid: d5d7fa99781847d4dbee6e22c6b8290b, type: 3}
+  m_Sprite: {fileID: 5015976743632644752, guid: 42b6ad7d231ca0f4399ec693b3ad7453, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 10.92, y: 18.79}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1657,12 +1657,12 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4908082019133012022, guid: 2d11ed266a2aca2418fb114f0a052a14, type: 3}
+  m_Sprite: {fileID: 4908082019133012022, guid: 6603cb9b88143174daad31125caecc68, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 10.92, y: 18.79}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2406,9 +2406,9 @@ MonoBehaviour:
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: bd1f7796003cf9e43b7206602f762633, type: 2}
+  m_PanelSettings: {fileID: 11400000, guid: f9859997574736b459811f5488f81e71, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: cbbea593917bfaf4991417dbe66ce446, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: df8cc8cb0617046418de0f8a62a37b75, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -2899,7 +2899,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1526126779}
-  - component: {fileID: 1526126778}
+  - component: {fileID: 1526126780}
   m_Layer: 0
   m_Name: GameManger
   m_TagString: Untagged
@@ -2907,26 +2907,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1526126778
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1526126777}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57ffdad1deb619f4687f2c79ab2ac59b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  thermometer: {fileID: 16061473}
-  thermometerValue: 30
-  maxThermometer: 100
-  patientMood: 3
-  neutralModifier: 1
-  happyModifier: 0.8
-  sadModifier: 1.1
-  angryModifier: 1.2
 --- !u!4 &1526126779
 Transform:
   m_ObjectHideFlags: 0
@@ -2942,6 +2922,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1526126780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1526126777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf02ce93565b5fd43a64ddc436c9450a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  thermometer: {fileID: 16061473}
+  thermometerValue: 30
+  maxThermometer: 100
+  patientMood: 3
+  neutralModifier: 1
+  happyModifier: 0.8
+  sadModifier: 1.1
+  angryModifier: 1.2
 --- !u!1 &1639842957
 GameObject:
   m_ObjectHideFlags: 0
@@ -3101,11 +3101,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1692997276}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 675116c22a8f31849a2de50ac7565f7f, type: 3}
+  m_Script: {fileID: 11500000, guid: 659375ccee3eab549ac61d5195713d09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuizManager
   database: {fileID: 116377446}
-  gameManager: {fileID: 1526126778}
+  gameManager: {fileID: 1526126780}
   uiDocument: {fileID: 1203999606}
   dialogueText: {fileID: 669668524}
   peterHappyObject: {fileID: 756115618}
