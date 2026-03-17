@@ -25,26 +25,18 @@ public class GameManager : MonoBehaviour
     public float sadModifier = 1.1f;
     public float angryModifier = 1.2f;
 
-    void Start()
+    private void Start()
     {
-        if (thermometerValue > 50f)
-        {
-            patientMood = Mood.Angry;
-        }
-        else
-        {
-            patientMood = Mood.Happy;
-        }
-
+        UpdateMoodFromThermometer();
         UpdateThermometerImmediate();
     }
 
-    void Update()
+    private void Update()
     {
         UpdateThermometerVisual();
     }
 
-    float GetMoodModifier()
+    private float GetMoodModifier()
     {
         switch (patientMood)
         {
@@ -67,7 +59,25 @@ public class GameManager : MonoBehaviour
         thermometerValue += result;
         thermometerValue = Mathf.Clamp(thermometerValue, 0f, maxThermometer);
 
+        UpdateMoodFromThermometer();
         Debug.Log("New thermometer value: " + thermometerValue);
+    }
+
+    public void UpdateMoodFromThermometer()
+    {
+        if (thermometerValue > 50f)
+        {
+            patientMood = Mood.Angry;
+        }
+        else
+        {
+            patientMood = Mood.Happy;
+        }
+    }
+
+    public int GetRoundedThermometerValue()
+    {
+        return Mathf.RoundToInt(thermometerValue);
     }
 
     public void UpdateThermometerImmediate()
@@ -82,7 +92,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void UpdateThermometerVisual()
+    private void UpdateThermometerVisual()
     {
         if (thermometer != null)
         {

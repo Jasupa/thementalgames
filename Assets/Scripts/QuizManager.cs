@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class QuizManager : MonoBehaviour
@@ -10,12 +11,19 @@ public class QuizManager : MonoBehaviour
     public GameManager gameManager;
     public UIDocument uiDocument;
 
-    [Header("Scene Dialogue Text")]
+    [Header("Scene Dialogue")]
     public TextMeshProUGUI dialogueText;
+    public GameObject dialogueBubbleObject;
 
     [Header("Peter Scene Objects")]
     public GameObject peterHappyObject;
     public GameObject peterAngryObject;
+
+    [Header("Thermometer Scene Objects")]
+    public GameObject thermometerRootObject;
+
+    [Header("Scene Loading")]
+    public string mainMenuSceneName = "MainMenu";
 
     [Header("Timing")]
     public float lineDelay = 1.2f;
@@ -24,19 +32,24 @@ public class QuizManager : MonoBehaviour
     private bool isSequencePlaying = false;
     private bool conversationEnded = false;
 
+    private VisualElement root;
     private Label thermometerText;
+    private VisualElement optionsContainer;
+
+    private VisualElement gameOverOverlay;
+    private Label gameOverTitle;
+    private Label gameOverResult;
+    private Label gameOverThermometer;
+    private Button backToMenuButton;
 
     private Button optionButton1;
     private Button optionButton2;
     private Button optionButton3;
     private Button optionButton4;
-
     private Button[] optionButtons;
 
-    void Start()
+    private void Start()
     {
-        Debug.Log("QuizManager Start() started.");
-
         if (database == null)
         {
             Debug.LogError("QuizManager: database reference is missing.");
@@ -61,7 +74,7 @@ public class QuizManager : MonoBehaviour
             return;
         }
 
-        VisualElement root = uiDocument.rootVisualElement;
+        root = uiDocument.rootVisualElement;
 
         if (root == null)
         {
@@ -70,21 +83,32 @@ public class QuizManager : MonoBehaviour
         }
 
         thermometerText = root.Q<Label>("thermometer-text");
+        optionsContainer = root.Q<VisualElement>("options-container");
 
         optionButton1 = root.Q<Button>("option-button-1");
         optionButton2 = root.Q<Button>("option-button-2");
         optionButton3 = root.Q<Button>("option-button-3");
         optionButton4 = root.Q<Button>("option-button-4");
 
-        if (thermometerText == null) Debug.LogError("thermometer-text was not found.");
-        if (optionButton1 == null) Debug.LogError("option-button-1 was not found.");
-        if (optionButton2 == null) Debug.LogError("option-button-2 was not found.");
-        if (optionButton3 == null) Debug.LogError("option-button-3 was not found.");
-        if (optionButton4 == null) Debug.LogError("option-button-4 was not found.");
+        gameOverOverlay = root.Q<VisualElement>("game-over-overlay");
+        gameOverTitle = root.Q<Label>("game-over-title");
+        gameOverResult = root.Q<Label>("game-over-result");
+        gameOverThermometer = root.Q<Label>("game-over-thermometer");
+        backToMenuButton = root.Q<Button>("back-to-menu-button");
 
-        if (thermometerText == null ||
-            optionButton1 == null || optionButton2 == null ||
-            optionButton3 == null || optionButton4 == null)
+        if (thermometerText == null) Debug.LogError("QuizManager: thermometer-text was not found.");
+        if (optionsContainer == null) Debug.LogError("QuizManager: options-container was not found.");
+        if (optionButton1 == null) Debug.LogError("QuizManager: option-button-1 was not found.");
+        if (optionButton2 == null) Debug.LogError("QuizManager: option-button-2 was not found.");
+        if (optionButton3 == null) Debug.LogError("QuizManager: option-button-3 was not found.");
+        if (optionButton4 == null) Debug.LogError("QuizManager: option-button-4 was not found.");
+        if (gameOverOverlay == null) Debug.LogError("QuizManager: game-over-overlay was not found.");
+        if (gameOverTitle == null) Debug.LogError("QuizManager: game-over-title was not found.");
+        if (gameOverResult == null) Debug.LogError("QuizManager: game-over-result was not found.");
+        if (gameOverThermometer == null) Debug.LogError("QuizManager: game-over-thermometer was not found.");
+        if (backToMenuButton == null) Debug.LogError("QuizManager: back-to-menu-button was not found.");
+
+        if (optionButton1 == null || optionButton2 == null || optionButton3 == null || optionButton4 == null)
         {
             return;
         }
@@ -102,6 +126,17 @@ public class QuizManager : MonoBehaviour
         optionButton3.clicked += () => ChooseOption(2);
         optionButton4.clicked += () => ChooseOption(3);
 
+        if (backToMenuButton != null)
+        {
+            backToMenuButton.clicked += ReturnToMainMenu;
+        }
+
+        if (gameOverOverlay != null)
+        {
+            gameOverOverlay.style.display = DisplayStyle.None;
+        }
+
+        SetConversationUIVisible(true);
         UpdateThermometerText();
         UpdatePeterMood();
         LoadNode("Q0");
@@ -109,8 +144,6 @@ public class QuizManager : MonoBehaviour
 
     public void LoadNode(string nodeId)
     {
-        Debug.Log("LoadNode: " + nodeId);
-
         if (!database.nodeLookup.ContainsKey(nodeId))
         {
             Debug.LogError("Node not found: " + nodeId);
@@ -123,34 +156,39 @@ public class QuizManager : MonoBehaviour
         StartCoroutine(ShowNodeSequence());
     }
 
-    IEnumerator ShowNodeSequence()
+    private IEnumerator ShowNodeSequence()
     {
         isSequencePlaying = true;
         HideAllButtons();
-        dialogueText.text = "";
+        dialogueText.text = string.Empty;
 
         if (currentNode.isEnding)
         {
             conversationEnded = true;
-            dialogueText.text = currentNode.endingText;
-            UpdateThermometerText();
-            UpdatePeterMood();
-            DisableAllButtons();
+            ShowGameOverMenu(currentNode);
             yield break;
         }
 
         dialogueText.text = currentNode.line1;
         yield return new WaitForSeconds(lineDelay);
 
-        dialogueText.text += "\n" + currentNode.line2;
-        yield return new WaitForSeconds(lineDelay);
+        if (!string.IsNullOrWhiteSpace(currentNode.line2))
+        {
+            dialogueText.text += "\n\n" + currentNode.line2;
+            yield return new WaitForSeconds(lineDelay);
+        }
 
         ShowButtonsForCurrentNode();
         isSequencePlaying = false;
     }
 
-    void ShowButtonsForCurrentNode()
+    private void ShowButtonsForCurrentNode()
     {
+        if (currentNode == null || currentNode.options == null)
+        {
+            return;
+        }
+
         for (int i = 0; i < optionButtons.Length; i++)
         {
             if (i < currentNode.options.Length)
@@ -168,26 +206,17 @@ public class QuizManager : MonoBehaviour
 
     public void ChooseOption(int index)
     {
-        Debug.Log("ChooseOption called: " + index);
-
         if (conversationEnded) return;
         if (isSequencePlaying) return;
         if (currentNode == null) return;
+        if (currentNode.options == null) return;
         if (index < 0 || index >= currentNode.options.Length) return;
 
         DialogueOption chosenOption = currentNode.options[index];
 
         gameManager.ChooseAnswer(chosenOption.thermometerChange);
         gameManager.UpdateThermometerImmediate();
-
-        if (gameManager.thermometerValue > 50f)
-        {
-            gameManager.patientMood = GameManager.Mood.Angry;
-        }
-        else
-        {
-            gameManager.patientMood = GameManager.Mood.Happy;
-        }
+        gameManager.UpdateMoodFromThermometer();
 
         UpdateThermometerText();
         UpdatePeterMood();
@@ -201,30 +230,30 @@ public class QuizManager : MonoBehaviour
         LoadNode(chosenOption.nextId);
     }
 
-    void UpdateThermometerText()
+    private void UpdateThermometerText()
     {
         if (thermometerText != null && gameManager != null)
         {
-            thermometerText.text = "Thermometer: " + Mathf.RoundToInt(gameManager.thermometerValue);
+            thermometerText.text = "Thermometer: " + gameManager.GetRoundedThermometerValue();
         }
     }
 
-    void UpdatePeterMood()
+    private void UpdatePeterMood()
     {
         bool isAngry = gameManager != null && gameManager.thermometerValue > 50f;
 
         if (peterHappyObject != null)
         {
-            peterHappyObject.SetActive(!isAngry);
+            peterHappyObject.SetActive(!conversationEnded && !isAngry);
         }
 
         if (peterAngryObject != null)
         {
-            peterAngryObject.SetActive(isAngry);
+            peterAngryObject.SetActive(!conversationEnded && isAngry);
         }
     }
 
-    void HideAllButtons()
+    private void HideAllButtons()
     {
         if (optionButtons == null) return;
 
@@ -234,7 +263,7 @@ public class QuizManager : MonoBehaviour
         }
     }
 
-    void DisableAllButtons()
+    private void DisableAllButtons()
     {
         if (optionButtons == null) return;
 
@@ -242,5 +271,99 @@ public class QuizManager : MonoBehaviour
         {
             button.SetEnabled(false);
         }
+    }
+
+    private void ShowGameOverMenu(DialogueNode endingNode)
+    {
+        conversationEnded = true;
+        isSequencePlaying = false;
+
+        SetConversationUIVisible(false);
+        DisableAllButtons();
+        HideAllButtons();
+
+        if (gameOverTitle != null)
+        {
+            gameOverTitle.text = GetEndingTitle(endingNode.id);
+        }
+
+        if (gameOverResult != null)
+        {
+            gameOverResult.text = endingNode.endingText;
+        }
+
+        if (gameOverThermometer != null && gameManager != null)
+        {
+            gameOverThermometer.text =
+                "Eindstand thermometer: " +
+                gameManager.GetRoundedThermometerValue() +
+                "/" +
+                Mathf.RoundToInt(gameManager.maxThermometer);
+        }
+
+        if (gameOverOverlay != null)
+        {
+            gameOverOverlay.style.display = DisplayStyle.Flex;
+        }
+    }
+
+    private string GetEndingTitle(string endingId)
+    {
+        switch (endingId)
+        {
+            case "END_GOOD":
+                return "Gesprek afgerond";
+            case "END_NEUTRAL":
+                return "Gemengde afloop";
+            case "END_BAD":
+                return "Slechte afloop";
+            case "END_GAMEOVER":
+                return "Game Over";
+            default:
+                return "Resultaat";
+        }
+    }
+
+    private void SetConversationUIVisible(bool isVisible)
+    {
+        if (dialogueBubbleObject != null)
+        {
+            dialogueBubbleObject.SetActive(isVisible);
+        }
+
+        if (dialogueText != null)
+        {
+            dialogueText.gameObject.SetActive(isVisible);
+        }
+
+        if (thermometerRootObject != null)
+        {
+            thermometerRootObject.SetActive(isVisible);
+        }
+
+        if (thermometerText != null)
+        {
+            thermometerText.style.display = isVisible ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        if (optionsContainer != null)
+        {
+            optionsContainer.style.display = isVisible ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        if (peterHappyObject != null)
+        {
+            peterHappyObject.SetActive(isVisible && gameManager != null && gameManager.thermometerValue <= 50f);
+        }
+
+        if (peterAngryObject != null)
+        {
+            peterAngryObject.SetActive(isVisible && gameManager != null && gameManager.thermometerValue > 50f);
+        }
+    }
+
+    public void ReturnToMainMenu()
+    {
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 }

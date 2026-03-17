@@ -1,13 +1,27 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Scenario1UI.uss?fileID=7433441132597879392&amp;guid=59cf2d1aa4014b74c97c84faa781dcb6&amp;type=3#Scenario1UI"/>
+
     <ui:VisualElement name="root" class="root">
-        <ui:VisualElement name="bottom-panel" class="bottom-panel">
-            <ui:Label name="thermometer-text" text="Thermometer: 0" class="thermometer-text"/>
-            <ui:VisualElement name="button-grid" class="button-grid">
+        <ui:Label name="thermometer-text" text="Thermometer: 30" class="thermometer-text"/>
+
+        <ui:VisualElement name="options-container" class="options-container">
+            <ui:VisualElement class="options-row">
                 <ui:Button name="option-button-1" text="Optie 1" class="option-button"/>
                 <ui:Button name="option-button-2" text="Optie 2" class="option-button"/>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="options-row">
                 <ui:Button name="option-button-3" text="Optie 3" class="option-button"/>
                 <ui:Button name="option-button-4" text="Optie 4" class="option-button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="game-over-overlay" class="game-over-overlay">
+            <ui:VisualElement name="game-over-panel" class="game-over-panel">
+                <ui:Label name="game-over-title" text="Game Over" class="game-over-title"/>
+                <ui:Label name="game-over-result" text="Resultaat tekst" class="game-over-result"/>
+                <ui:Label name="game-over-thermometer" text="Eindstand thermometer: 0/100" class="game-over-thermometer"/>
+                <ui:Button name="back-to-menu-button" text="Terug naar hoofdmenu" class="back-to-menu-button"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
