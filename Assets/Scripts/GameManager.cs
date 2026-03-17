@@ -17,22 +17,31 @@ public class GameManager : MonoBehaviour
     }
 
     [Header("Patient Mood")]
-    public Mood patientMood;
+    public Mood patientMood = Mood.Angry;
 
     [Header("Mood Modifiers")]
     public float neutralModifier = 1f;
     public float happyModifier = 0.8f;
-    public float sadModifier = 1.2f;
-    public float angryModifier = 1.5f;
+    public float sadModifier = 1.1f;
+    public float angryModifier = 1.2f;
 
     void Start()
     {
-        UpdateThermometer();
+        if (thermometerValue > 50f)
+        {
+            patientMood = Mood.Angry;
+        }
+        else
+        {
+            patientMood = Mood.Happy;
+        }
+
+        UpdateThermometerImmediate();
     }
 
     void Update()
     {
-        UpdateThermometer();
+        UpdateThermometerVisual();
     }
 
     float GetMoodModifier()
@@ -41,13 +50,10 @@ public class GameManager : MonoBehaviour
         {
             case Mood.Happy:
                 return happyModifier;
-
             case Mood.Sad:
                 return sadModifier;
-
             case Mood.Angry:
                 return angryModifier;
-
             default:
                 return neutralModifier;
         }
@@ -59,17 +65,32 @@ public class GameManager : MonoBehaviour
         float result = answerValue * modifier;
 
         thermometerValue += result;
+        thermometerValue = Mathf.Clamp(thermometerValue, 0f, maxThermometer);
 
-        thermometerValue = Mathf.Clamp(thermometerValue, 0, maxThermometer);
+        Debug.Log("New thermometer value: " + thermometerValue);
     }
 
-    void UpdateThermometer()
+    public void UpdateThermometerImmediate()
     {
         if (thermometer != null)
+        {
+            thermometer.fillAmount = thermometerValue / maxThermometer;
+        }
+        else
+        {
+            Debug.LogWarning("GameManager: thermometer image is not assigned.");
+        }
+    }
+
+    void UpdateThermometerVisual()
+    {
+        if (thermometer != null)
+        {
             thermometer.fillAmount = Mathf.Lerp(
-            thermometer.fillAmount,
-            thermometerValue / maxThermometer,
-            Time.deltaTime * 10f
+                thermometer.fillAmount,
+                thermometerValue / maxThermometer,
+                Time.deltaTime * 10f
             );
+        }
     }
 }
