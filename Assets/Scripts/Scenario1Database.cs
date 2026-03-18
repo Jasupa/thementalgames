@@ -144,7 +144,7 @@ public class Scenario1Database : MonoBehaviour
             line2 = "Moet ik soms zelf controleren of mijn familielid hier nog wel veilig is?",
             options = new DialogueOption[]
             {
-                new DialogueOption { buttonText = "Ik hoor hoe ernstig dit voor u voelt. Ik wil me richten op wat we nu kunnen verduidelijken.", nextId = "Q3C", thermometerChange = -4f },
+                new DialogueOption { buttonText = "Ik hoor hoe ernstig dit voor u is. Ik wil me richten op alles verduidelijken.", nextId = "Q3C", thermometerChange = -4f },
                 new DialogueOption { buttonText = "Ik snap dat u geen vertrouwen meer voelt.", nextId = "Q3D", thermometerChange = 0f },
                 new DialogueOption { buttonText = "U maakt het groter dan het is.", nextId = "Q3D", thermometerChange = 16f },
                 new DialogueOption { buttonText = "Als dit uw houding blijft, komen we nergens.", nextId = "END_GAMEOVER", thermometerChange = 25f }
@@ -158,7 +158,7 @@ public class Scenario1Database : MonoBehaviour
             line2 = "Ik wil niet nog een keer achteraf horen wat er met mijn moeder is gebeurd.",
             options = new DialogueOption[]
             {
-                new DialogueOption { buttonText = "We kunnen nu meteen duidelijke afspraken maken over contactmomenten en updates.", nextId = "END_GOOD", thermometerChange = -12f },
+                new DialogueOption { buttonText = "We kunnen nu duidelijke afspraken maken over contactmomenten en updates.", nextId = "END_GOOD", thermometerChange = -12f },
                 new DialogueOption { buttonText = "Ik kan zorgen dat wordt vastgelegd hoe en wanneer u geïnformeerd wilt worden.", nextId = "END_GOOD", thermometerChange = -10f },
                 new DialogueOption { buttonText = "Daar moeten we later nog naar kijken.", nextId = "END_NEUTRAL", thermometerChange = 6f },
                 new DialogueOption { buttonText = "Dat hangt van de situatie af.", nextId = "END_NEUTRAL", thermometerChange = 8f }
@@ -186,7 +186,7 @@ public class Scenario1Database : MonoBehaviour
             line2 = "Dit had nooit zo mogen lopen!",
             options = new DialogueOption[]
             {
-                new DialogueOption { buttonText = "Ik hoor dat uw vertrouwen zwaar beschadigd is en ik wil nog één keer uitleggen wat we nu voor uw familielid doen.", nextId = "END_NEUTRAL", thermometerChange = -5f },
+                new DialogueOption { buttonText = "Uw vertrouwen is geschaad. Mag ik kort uitleggen wat we doen voor uw familielid?", nextId = "END_NEUTRAL", thermometerChange = -5f },
                 new DialogueOption { buttonText = "Ik begrijp dat u zich zo voelt.", nextId = "END_BAD", thermometerChange = 0f },
                 new DialogueOption { buttonText = "Dat is wel erg overdreven.", nextId = "END_GAMEOVER", thermometerChange = 20f },
                 new DialogueOption { buttonText = "Dan moet u misschien maar ergens anders zorg zoeken.", nextId = "END_GAMEOVER", thermometerChange = 30f }
@@ -200,7 +200,7 @@ public class Scenario1Database : MonoBehaviour
             line2 = "Ik ga hier werk van maken en iedereen zal horen hoe slecht dit geregeld is!",
             options = new DialogueOption[]
             {
-                new DialogueOption { buttonText = "Ik zie dat u op het punt staat helemaal af te haken en ik wil nog één stap zetten om dit gesprek zo goed mogelijk af te ronden.", nextId = "END_BAD", thermometerChange = -2f },
+                new DialogueOption { buttonText = "Ik zie dat u wilt stoppen. Mag ik nog één stap zetten om dit goed af te ronden?", nextId = "END_BAD", thermometerChange = -2f },
                 new DialogueOption { buttonText = "Ik begrijp dat u zich totaal niet gehoord voelt.", nextId = "END_BAD", thermometerChange = 2f },
                 new DialogueOption { buttonText = "Mensen bedreigen helpt ook niet.", nextId = "END_GAMEOVER", thermometerChange = 18f },
                 new DialogueOption { buttonText = "Doe vooral wat u nodig vindt.", nextId = "END_GAMEOVER", thermometerChange = 28f }

@@ -1,21 +1,17 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI/Scenario1UI.uss?fileID=7433441132597879392&amp;guid=59cf2d1aa4014b74c97c84faa781dcb6&amp;type=3#Scenario1UI"/>
-
+    <Style src="project://database/Assets/UI/Scenario1UI.uss?fileID=7433441132597879392&amp;guid=ca17ea119b2ea35438f1fe7091e14e72&amp;type=3#Scenario1UI"/>
     <ui:VisualElement name="root" class="root">
         <ui:Label name="thermometer-text" text="Thermometer: 30" class="thermometer-text"/>
-
-        <ui:VisualElement name="options-container" class="options-container">
-            <ui:VisualElement class="options-row">
-                <ui:Button name="option-button-1" text="Optie 1" class="option-button"/>
-                <ui:Button name="option-button-2" text="Optie 2" class="option-button"/>
+        <ui:VisualElement name="options-container" class="options-container" style="width: 320px; left: 500px; top: auto; height: 239px; bottom: 21px; padding-right: 14px;">
+            <ui:VisualElement class="options-row" style="height: 53px; width: 283px;">
+                <ui:Button name="option-button-1" text="Optie 1" class="option-button" style="justify-content: flex-start; bottom: 55px; height: 110px;"/>
+                <ui:Button name="option-button-2" text="Optie 2" class="option-button" style="bottom: 55px; height: 110px;"/>
             </ui:VisualElement>
-
-            <ui:VisualElement class="options-row">
-                <ui:Button name="option-button-3" text="Optie 3" class="option-button"/>
-                <ui:Button name="option-button-4" text="Optie 4" class="option-button"/>
+            <ui:VisualElement class="options-row" style="width: 283px; height: 53px;">
+                <ui:Button name="option-button-3" text="Optie 3" class="option-button" style="height: 110px; top: -4px; bottom: 10px;"/>
+                <ui:Button name="option-button-4" text="Optie 4" class="option-button" style="height: 110px; margin-top: 8px; margin-right: 16px; bottom: 10px;"/>
             </ui:VisualElement>
         </ui:VisualElement>
-
         <ui:VisualElement name="game-over-overlay" class="game-over-overlay">
             <ui:VisualElement name="game-over-panel" class="game-over-panel">
                 <ui:Label name="game-over-title" text="Game Over" class="game-over-title"/>

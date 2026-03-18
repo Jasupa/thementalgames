@@ -7,31 +7,24 @@
     position: absolute;
     right: 24px;
     top: 24px;
-
     min-width: 165px;
     height: 42px;
-
     padding-left: 12px;
     padding-right: 12px;
     padding-top: 8px;
     padding-bottom: 8px;
-
     color: rgb(50, 50, 50);
     font-size: 18px;
     -unity-text-align: middle-center;
-
     background-color: rgba(255, 255, 255, 0.86);
-
     border-top-left-radius: 14px;
     border-top-right-radius: 14px;
     border-bottom-left-radius: 14px;
     border-bottom-right-radius: 14px;
-
     border-left-width: 2px;
     border-right-width: 2px;
     border-top-width: 2px;
     border-bottom-width: 2px;
-
     border-left-color: rgba(165, 165, 165, 0.7);
     border-right-color: rgba(165, 165, 165, 0.7);
     border-top-color: rgba(165, 165, 165, 0.7);
@@ -43,32 +36,25 @@
     left: 50%;
     bottom: 3.5%;
     translate: -50% 0;
-
-    width: 54%;
-    min-width: 460px;
-    max-width: 620px;
-
+    width: 20%;
+    min-width: 220px;
+    max-width: 320px;
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
-
     padding-left: 14px;
     padding-right: 14px;
     padding-top: 14px;
     padding-bottom: 14px;
-
     background-color: rgba(255, 255, 255, 0.86);
-
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     border-bottom-left-radius: 16px;
     border-bottom-right-radius: 16px;
-
     border-left-width: 2px;
     border-right-width: 2px;
     border-top-width: 2px;
     border-bottom-width: 2px;
-
     border-left-color: rgba(165, 165, 165, 0.7);
     border-right-color: rgba(165, 165, 165, 0.7);
     border-top-color: rgba(165, 165, 165, 0.7);
@@ -79,42 +65,34 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: stretch;
-
     margin-top: 6px;
     margin-bottom: 6px;
 }
 
 .option-button {
-    width: 48.5%;
+    width: 50%;
     min-height: 78px;
     height: auto;
-
     padding-left: 12px;
     padding-right: 12px;
     padding-top: 10px;
     padding-bottom: 10px;
-
     color: rgb(55, 55, 55);
     font-size: 14px;
     -unity-text-align: middle-center;
-
     background-color: rgb(241, 236, 230);
-
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
-
     border-left-width: 2px;
     border-right-width: 2px;
     border-top-width: 2px;
     border-bottom-width: 2px;
-
     border-left-color: rgb(184, 160, 135);
     border-right-color: rgb(184, 160, 135);
     border-top-color: rgb(184, 160, 135);
     border-bottom-color: rgb(184, 160, 135);
-
     white-space: normal;
     overflow: visible;
 }
@@ -140,11 +118,9 @@
     top: 0;
     right: 0;
     bottom: 0;
-
     display: none;
     justify-content: center;
     align-items: center;
-
     background-color: rgba(0, 0, 0, 0.28);
 }
 
@@ -152,35 +128,28 @@
     width: 42%;
     min-width: 420px;
     max-width: 620px;
-
     padding-left: 26px;
     padding-right: 26px;
     padding-top: 24px;
     padding-bottom: 24px;
-
     background-color: rgba(255, 255, 255, 0.95);
-
     border-top-left-radius: 18px;
     border-top-right-radius: 18px;
     border-bottom-left-radius: 18px;
     border-bottom-right-radius: 18px;
-
     border-left-width: 2px;
     border-right-width: 2px;
     border-top-width: 2px;
     border-bottom-width: 2px;
-
     border-left-color: rgba(165, 165, 165, 0.8);
     border-right-color: rgba(165, 165, 165, 0.8);
     border-top-color: rgba(165, 165, 165, 0.8);
     border-bottom-color: rgba(165, 165, 165, 0.8);
-
     align-items: stretch;
 }
 
 .game-over-title {
     margin-bottom: 14px;
-
     color: rgb(45, 45, 45);
     font-size: 28px;
     -unity-font-style: bold;
@@ -189,7 +158,6 @@
 
 .game-over-result {
     margin-bottom: 14px;
-
     color: rgb(55, 55, 55);
     font-size: 17px;
     white-space: normal;
@@ -198,7 +166,6 @@
 
 .game-over-thermometer {
     margin-bottom: 20px;
-
     color: rgb(70, 70, 70);
     font-size: 16px;
     -unity-text-align: middle-center;
@@ -206,23 +173,18 @@
 
 .back-to-menu-button {
     height: 54px;
-
     color: rgb(55, 55, 55);
     font-size: 16px;
     -unity-text-align: middle-center;
-
     background-color: rgb(241, 236, 230);
-
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
-
     border-left-width: 2px;
     border-right-width: 2px;
     border-top-width: 2px;
     border-bottom-width: 2px;
-
     border-left-color: rgb(184, 160, 135);
     border-right-color: rgb(184, 160, 135);
     border-top-color: rgb(184, 160, 135);
