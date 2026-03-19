@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8957324059118975939, guid: 700c87a1f43ebfe4eb56e7cd579d72f1, type: 3}
+  m_Sprite: {fileID: 8957324059118975939, guid: c038a726b1a444c4cbdfdac1260bf1ce, type: 3}
   m_Type: 3
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -434,7 +434,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 116377445}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac276a8aa44c917489dd09efac3eca98, type: 3}
+  m_Script: {fileID: 11500000, guid: 1334e936ca9fd5041a7ebaca1cc7b903, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scenario1Database
   nodes: []
@@ -795,7 +795,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8151176609056539851, guid: cb6a8543e3ec8b540bc6a904b17a11f8, type: 3}
+  m_Sprite: {fileID: -8151176609056539851, guid: 0bc4bb17332dcc54a80051199df51a87, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -886,7 +886,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5015976743632644752, guid: 42b6ad7d231ca0f4399ec693b3ad7453, type: 3}
+  m_Sprite: {fileID: 5015976743632644752, guid: d5d7fa99781847d4dbee6e22c6b8290b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -977,7 +977,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2759686029171690871, guid: 71fdbd294cb9af44eb16876053fd19e8, type: 3}
+  m_Sprite: {fileID: 2759686029171690871, guid: 10f42462e7db8534db7d5c7d41ff0877, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1205,7 +1205,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6406424956389192454, guid: 52dc4bde430a18e40971012703744e7f, type: 3}
+  m_Sprite: {fileID: 6406424956389192454, guid: d47bbb9cd93b4a24aa2c9dba3f28caf9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1566,7 +1566,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -495326282674328702, guid: d889ce27d34359b45a3dbde1f3a0bd86, type: 3}
+  m_Sprite: {fileID: -495326282674328702, guid: 7355afd5354752c408ce8a2481d205d3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1657,7 +1657,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4908082019133012022, guid: 6603cb9b88143174daad31125caecc68, type: 3}
+  m_Sprite: {fileID: 4908082019133012022, guid: 2d11ed266a2aca2418fb114f0a052a14, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2122,7 +2122,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1169533465081269047, guid: 5b0cb524366bebe48abc59e5cc7b8df3, type: 3}
+  m_Sprite: {fileID: -1169533465081269047, guid: 5b59bbd7462949b43bcb84c10ac17e16, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2352,7 +2352,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8546492397241520949, guid: b95198cb63702b34f9d20a74eb44745c, type: 3}
+  m_Sprite: {fileID: -8546492397241520949, guid: 2cb402d71bbf6fb4f9479289219a5c19, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2406,9 +2406,9 @@ MonoBehaviour:
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
-  m_PanelSettings: {fileID: 11400000, guid: f9859997574736b459811f5488f81e71, type: 2}
+  m_PanelSettings: {fileID: 11400000, guid: bd1f7796003cf9e43b7206602f762633, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: df8cc8cb0617046418de0f8a62a37b75, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: cbbea593917bfaf4991417dbe66ce446, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -2490,7 +2490,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -861462010184202808, guid: a9138357bc562424ba42072f420c7150, type: 3}
+  m_Sprite: {fileID: -1689159835834951671, guid: 1c017c9ff15e0274cbaaca9e8520d5f0, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2572,9 +2572,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2075544941
   m_SortingLayer: -1
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8779997438897991295, guid: ae22545457468af418d9f084ea65a5ad, type: 3}
+  m_Sprite: {fileID: 2018095897316071400, guid: a6967974c1a366044840570328a942ac, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2941,7 +2941,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2008027531380503677, guid: fb5b6980521b9e64ba98276d72a97d5a, type: 3}
+  m_Sprite: {fileID: -2008027531380503677, guid: 5f59c526e47f28c40b20cf813023f1c6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3007,7 +3007,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1526126777}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bf02ce93565b5fd43a64ddc436c9450a, type: 3}
+  m_Script: {fileID: 11500000, guid: 57ffdad1deb619f4687f2c79ab2ac59b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   thermometer: {fileID: 16061473}
@@ -3017,7 +3017,7 @@ MonoBehaviour:
   neutralModifier: 1
   happyModifier: 0.8
   sadModifier: 1.1
-  angryModifier: 1.4
+  angryModifier: 1.2
 --- !u!1 &1639842957
 GameObject:
   m_ObjectHideFlags: 0
@@ -3177,7 +3177,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1692997276}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 659375ccee3eab549ac61d5195713d09, type: 3}
+  m_Script: {fileID: 11500000, guid: 675116c22a8f31849a2de50ac7565f7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuizManager
   database: {fileID: 116377446}
@@ -3350,7 +3350,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2573608063510001410, guid: b889ef872007dbc42bb534be5dd3a340, type: 3}
+  m_Sprite: {fileID: 2573608063510001410, guid: c692917723be68846b3f88bb168ed960, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
