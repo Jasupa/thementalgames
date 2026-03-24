@@ -27,3 +27,26 @@ public class DialogueNode
     [TextArea(2, 5)]
     public string endingText;
 }
+
+[Serializable]
+public class EscalationChoiceOutcome
+{
+    public string title;
+
+    [TextArea(2, 6)]
+    public string resultText;
+}
+
+[Serializable]
+public class EscalationScenario
+{
+    public string title;
+
+    [TextArea(2, 5)]
+    public string summaryText;
+
+    public EscalationChoiceOutcome talkToManagerOutcome = new EscalationChoiceOutcome();
+    public EscalationChoiceOutcome talkToColleagueHelpOutcome = new EscalationChoiceOutcome();
+    public EscalationChoiceOutcome talkToColleagueTraumaOutcome = new EscalationChoiceOutcome();
+    public EscalationChoiceOutcome managerAndPoliceOutcome = new EscalationChoiceOutcome();
+}

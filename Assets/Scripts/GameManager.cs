@@ -8,6 +8,10 @@ public class GameManager : MonoBehaviour
     public float thermometerValue = 30f;
     public float maxThermometer = 100f;
 
+    [Header("Escalation Event")]
+    public float escalationTriggerValue = 65f;
+    [HideInInspector] public bool escalationEventTriggered = false;
+
     public enum Mood
     {
         Neutral,
@@ -75,9 +79,29 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public bool ShouldTriggerEscalationEvent()
+    {
+        if (escalationEventTriggered)
+        {
+            return false;
+        }
+
+        return thermometerValue >= escalationTriggerValue;
+    }
+
+    public void MarkEscalationEventTriggered()
+    {
+        escalationEventTriggered = true;
+    }
+
     public int GetRoundedThermometerValue()
     {
         return Mathf.RoundToInt(thermometerValue);
+    }
+
+    public int GetRoundedEscalationTriggerValue()
+    {
+        return Mathf.RoundToInt(escalationTriggerValue);
     }
 
     public void UpdateThermometerImmediate()

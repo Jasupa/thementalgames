@@ -2,22 +2,54 @@
     <Style src="project://database/Assets/UI/Scenario1UI.uss?fileID=7433441132597879392&amp;guid=ca17ea119b2ea35438f1fe7091e14e72&amp;type=3#Scenario1UI"/>
     <ui:VisualElement name="root" class="root">
         <ui:Label name="thermometer-text" text="Thermometer: 30" class="thermometer-text"/>
-        <ui:VisualElement name="options-container" class="options-container" style="width: 320px; left: 500px; top: auto; height: 239px; bottom: 21px; padding-right: 14px;">
-            <ui:VisualElement class="options-row" style="height: 53px; width: 283px;">
-                <ui:Button name="option-button-1" text="Optie 1" class="option-button" style="justify-content: flex-start; bottom: 55px; height: 110px;"/>
-                <ui:Button name="option-button-2" text="Optie 2" class="option-button" style="bottom: 55px; height: 110px;"/>
+
+        <ui:VisualElement name="options-container" class="options-container">
+            <ui:VisualElement class="options-row">
+                <ui:Button name="option-button-1" text="Optie 1" class="option-button"/>
+                <ui:Button name="option-button-2" text="Optie 2" class="option-button"/>
             </ui:VisualElement>
-            <ui:VisualElement class="options-row" style="width: 283px; height: 53px;">
-                <ui:Button name="option-button-3" text="Optie 3" class="option-button" style="height: 110px; top: -4px; bottom: 10px;"/>
-                <ui:Button name="option-button-4" text="Optie 4" class="option-button" style="height: 110px; margin-top: 8px; margin-right: 16px; bottom: 10px;"/>
+
+            <ui:VisualElement class="options-row">
+                <ui:Button name="option-button-3" text="Optie 3" class="option-button"/>
+                <ui:Button name="option-button-4" text="Optie 4" class="option-button"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="game-over-overlay" class="game-over-overlay">
-            <ui:VisualElement name="game-over-panel" class="game-over-panel">
-                <ui:Label name="game-over-title" text="Game Over" class="game-over-title"/>
-                <ui:Label name="game-over-result" text="Resultaat tekst" class="game-over-result"/>
-                <ui:Label name="game-over-thermometer" text="Eindstand thermometer: 0/100" class="game-over-thermometer"/>
-                <ui:Button name="back-to-menu-button" text="Terug naar hoofdmenu" class="back-to-menu-button"/>
+
+        <ui:VisualElement name="escalation-overlay" class="overlay">
+            <ui:VisualElement name="escalation-panel" class="popup-panel large-panel">
+                <ui:Label name="escalation-title" text="Escalatie" class="popup-title"/>
+                <ui:Label name="escalation-summary" text="Samenvatting van de gebeurtenis." class="popup-body centered-body"/>
+                <ui:Label name="escalation-thermometer-value" text="Boosheid bij deze gebeurtenis: 65/100" class="popup-subtext"/>
+
+                <ui:VisualElement name="escalation-choices-container" class="decision-buttons-container">
+                    <ui:Button
+                        name="escalation-choice-button-1"
+                        text="Je praat met je manager hier over"
+                        class="decision-button"/>
+                    <ui:Button
+                        name="escalation-choice-button-2"
+                        text="Je praat met een collega er over"
+                        class="decision-button"/>
+                    <ui:Button
+                        name="escalation-choice-button-3"
+                        text="Je haalt je manager erbij om te helpen te de-escaleren en belt de politie"
+                        class="decision-button"/>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="escalation-result-container" class="result-card">
+                    <ui:Label name="escalation-result-title" text="Uitkomst" class="result-title"/>
+                    <ui:Label name="escalation-result-text" text="Hier verschijnt wat er na je keuze gebeurt." class="result-body"/>
+                    <ui:Button name="escalation-continue-button" text="Terug naar hoofdmenu" class="action-button continue-button"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="game-over-overlay" class="overlay">
+            <ui:VisualElement name="game-over-panel" class="popup-panel">
+                <ui:Label name="game-over-title" text="Game Over" class="popup-title"/>
+                <ui:Label name="game-over-result" text="Resultaat tekst" class="popup-body"/>
+                <ui:Label name="game-over-thermometer" text="Eindstand thermometer: 0/100" class="popup-subtext"/>
+                <ui:Button name="back-to-menu-button" text="Terug naar hoofdmenu" class="action-button"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
