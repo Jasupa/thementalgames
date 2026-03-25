@@ -3013,9 +3013,11 @@ MonoBehaviour:
   thermometer: {fileID: 16061473}
   thermometerValue: 30
   maxThermometer: 100
-  escalationMinimumValue: 75
-  escalationMaximumValue: 100
-  randomizedEscalationTriggerValue: 75
+  conversationCloud: {fileID: 1224219821}
+  conversationCloudGreen: {fileID: -6073434752411421506, guid: d18351a9273814247bdeb143149b0249, type: 3}
+  conversationCloudOrange: {fileID: 7344554295770035722, guid: f8fa8a93ffb3a494f84039f373990e3b, type: 3}
+  conversationCloudRed: {fileID: -5437177338451888279, guid: a26b6d82ad0a73346a5631128813efe5, type: 3}
+  escalationTriggerValue: 65
   escalationEventTriggered: 0
   patientMood: 3
   neutralModifier: 1

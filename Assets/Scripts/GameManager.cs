@@ -8,6 +8,12 @@ public class GameManager : MonoBehaviour
     public float thermometerValue = 30f;
     public float maxThermometer = 100f;
 
+    [Header("Conversation Cloud")]
+    public Image conversationCloud;
+    public Sprite conversationCloudGreen;
+    public Sprite conversationCloudOrange;
+    public Sprite conversationCloudRed;
+
     [Header("Escalation Event")]
     public float escalationTriggerValue = 65f;
     [HideInInspector] public bool escalationEventTriggered = false;
@@ -33,6 +39,7 @@ public class GameManager : MonoBehaviour
     {
         UpdateMoodFromThermometer();
         UpdateThermometerImmediate();
+        UpdateConversationCloudVisual();
     }
 
     private void Update()
@@ -64,6 +71,8 @@ public class GameManager : MonoBehaviour
         thermometerValue = Mathf.Clamp(thermometerValue, 0f, maxThermometer);
 
         UpdateMoodFromThermometer();
+        UpdateConversationCloudVisual();
+
         Debug.Log("New thermometer value: " + thermometerValue);
     }
 
@@ -114,6 +123,8 @@ public class GameManager : MonoBehaviour
         {
             Debug.LogWarning("GameManager: thermometer image is not assigned.");
         }
+
+        UpdateConversationCloudVisual();
     }
 
     private void UpdateThermometerVisual()
@@ -126,5 +137,38 @@ public class GameManager : MonoBehaviour
                 Time.deltaTime * 10f
             );
         }
+    }
+
+    private void UpdateConversationCloudVisual()
+    {
+        if (conversationCloud == null)
+        {
+            Debug.LogWarning("GameManager: conversationCloud image is not assigned.");
+            return;
+        }
+
+        Sprite targetSprite;
+
+        if (thermometerValue <= 25f)
+        {
+            targetSprite = conversationCloudGreen;
+        }
+        else if (thermometerValue <= 50f)
+        {
+            targetSprite = conversationCloudOrange;
+        }
+        else
+        {
+            targetSprite = conversationCloudRed;
+        }
+
+        if (targetSprite == null)
+        {
+            Debug.LogWarning("GameManager: one or more conversation cloud sprites are not assigned.");
+            return;
+        }
+
+        conversationCloud.sprite = targetSprite;
+        conversationCloud.preserveAspect = true;
     }
 }
