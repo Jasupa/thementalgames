@@ -42,7 +42,7 @@ public class Scenario1Database : MonoBehaviour
         nodes.Add(new DialogueNode
         {
             id = "Q1A",
-            line1 = "Mijn moeder is niet zomaar iemand voor mij.",
+            line1 = "Mijn vader is niet zomaar iemand voor mij.",
             line2 = "Waarom moest ik dit pas nu zelf ontdekken?",
             options = new DialogueOption[]
             {
