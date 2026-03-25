@@ -131,7 +131,6 @@ GameObject:
   - component: {fileID: 12100795}
   - component: {fileID: 12100794}
   - component: {fileID: 12100793}
-  - component: {fileID: 12100792}
   - component: {fileID: 12100796}
   m_Layer: 5
   m_Name: Level1Btn
@@ -160,20 +159,6 @@ RectTransform:
   m_AnchoredPosition: {x: -177.96005, y: -69.49898}
   m_SizeDelta: {x: 355.93, y: 93.237}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &12100792
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 12100790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c89736501fc1af42a7537d142d00c58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonAnimation
-  amplitude: 10
-  frequency: 1
 --- !u!114 &12100793
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,7 +325,6 @@ GameObject:
   - component: {fileID: 303632307}
   - component: {fileID: 303632306}
   - component: {fileID: 303632305}
-  - component: {fileID: 303632304}
   - component: {fileID: 303632308}
   m_Layer: 5
   m_Name: Level2Btn
@@ -369,20 +353,6 @@ RectTransform:
   m_AnchoredPosition: {x: 304, y: -67.2}
   m_SizeDelta: {x: 355.93, y: 93.237}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &303632304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 303632302}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c89736501fc1af42a7537d142d00c58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonAnimation
-  amplitude: 10
-  frequency: 1
 --- !u!114 &303632305
 MonoBehaviour:
   m_ObjectHideFlags: 0
